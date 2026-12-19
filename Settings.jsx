@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import request from "../api";
+import request from "./api";
 import PageHeader from "./PageHeader";
-import { initials } from "../utils";
-
+import { initials } from "./utils";
 const tabs = [
     { key: "profile", label: "Personal Profile" },
     { key: "shop", label: "Shop Details" },
