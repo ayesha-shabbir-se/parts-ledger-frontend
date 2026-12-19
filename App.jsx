@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import './App.css'
-import Auth from './components/Auth'
-import Sidebar from './components/Sidebar'
-import Dashboard from './components/Dashboard'
-import SpareParts from './components/SpareParts'
-import Billing from './components/Billing'
-import Workshop from './components/Workshop'
-import Customers from './components/Customers'
-import Reports from './components/Reports'
-import Settings from './components/Settings'
+import Auth from './Auth'
+import Sidebar from './Sidebar'
+import Dashboard from './Dashboard'
+import SpareParts from './SpareParts'
+import Billing from './Billing'
+import Workshop from './Workshop'
+import Customers from './Customers'
+import Reports from './Reports'
+import Settings from './Settings'
 
 function App() {
   // Logged in user (kept in localStorage so refresh does not logout)
