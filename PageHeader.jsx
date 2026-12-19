@@ -1,4 +1,4 @@
-import { initials } from '../utils';
+import { initials } from './utils';
 
 function PageHeader({ title, subtitle, user, children }) {
     return (
