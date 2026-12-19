@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
-import request from "../api";
-import PageHeader from "./PageHeader";
-import Modal from "./Modal";
-import { rs } from "../utils";
+import request from "./api";
+import { rs } from "./utils";
 
 // SCREEN 5: Billing POS
 function Billing({ user }) {
