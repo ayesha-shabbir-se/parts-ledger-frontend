@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import request from "../api";
+import request from "./api";
 import PageHeader from "./PageHeader";
-import { rs } from "../utils";
-
+import { rs } from "./utils";
 // SCREEN 3: Dashboard Overview
 function Dashboard({ user }) {
 
