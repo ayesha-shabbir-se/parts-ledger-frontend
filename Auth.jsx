@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
-import request from "../api";
-
+import request from "./api";
 // SCREEN 1 (Login) and SCREEN 2 (Create Account)
 function Auth({ onLogin }) {
     const [mode, setMode] = useState("login");
