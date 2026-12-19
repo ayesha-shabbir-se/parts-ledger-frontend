@@ -1,0 +1,24 @@
+:root {
+  --navy: #151a54;
+  --navy-2: #1f2570;
+  --primary: #4f46e5;
+  --blue: #2563eb;
+  --text: #1e2340;
+  --muted: #6b7194;
+  --bg: #f3f5fb;
+  --card: #ffffff;
+  --border: #e4e7f2;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #f59e0b;
+  --sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+  font: 15px/1.45 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#root { min-height: 100vh; }
+h1, h2, h3, p { margin: 0; }
+button, input, select { font: inherit; }
