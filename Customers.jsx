@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import request from "../api";
+import request from "./api";
 import PageHeader from "./PageHeader";
 import Modal from "./Modal";
-import { rs } from "../utils";
+import { rs } from "./utils";
 
 const emptyForm = { name: "", phone: "", vehicle: "", city: "", type: "customer" };
 
@@ -29,29 +29,30 @@ function Customers({ user }) {
     useEffect(() => {
         getContacts();
     }, []);
-const handleChange = (e) => {
-    const { name, value } = e.target;
-    let nextValue = value;
 
-    if (name === "name") {
-        // Sirf letters aur space (numbers block)
-        nextValue = value.replace(/[^A-Za-z\s]/g, "");
-    } else if (name === "phone") {
-        // Sirf 11 digits (e.g. 03001234567)
-        nextValue = value.replace(/\D/g, "").slice(0, 11);
-    } else if (name === "vehicle") {
-        // Pehle letters, phir dash, phir numbers (e.g. LEB-1859)
-        const cleaned = value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
-        const letters = cleaned.replace(/[^A-Z]/g, "").slice(0, 4);
-        const digits = cleaned.replace(/[^0-9]/g, "").slice(0, 4);
-        nextValue = digits ? `${letters}-${digits}` : letters;
-    } else if (name === "city") {
-        // City / Location: sirf letters aur space
-        nextValue = value.replace(/[^A-Za-z\s]/g, "");
-    }
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        let nextValue = value;
 
-    setForm({ ...form, [name]: nextValue });
-};
+        if (name === "name") {
+            // Sirf letters aur space (numbers block)
+            nextValue = value.replace(/[^A-Za-z\s]/g, "");
+        } else if (name === "phone") {
+            // Sirf 11 digits (e.g. 03001234567)
+            nextValue = value.replace(/\D/g, "").slice(0, 11);
+        } else if (name === "vehicle") {
+            // Pehle letters, phir dash, phir numbers (e.g. LEB-1859)
+            const cleaned = value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+            const letters = cleaned.replace(/[^A-Z]/g, "").slice(0, 4);
+            const digits = cleaned.replace(/[^0-9]/g, "").slice(0, 4);
+            nextValue = digits ? `${letters}-${digits}` : letters;
+        } else if (name === "city") {
+            // City / Location: sirf letters aur space
+            nextValue = value.replace(/[^A-Za-z\s]/g, "");
+        }
+
+        setForm({ ...form, [name]: nextValue });
+    };
 
     const openAdd = () => {
         setForm(emptyForm);
