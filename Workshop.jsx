@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import request from "../api";
+import request from "./api";
 import PageHeader from "./PageHeader";
 import Modal from "./Modal";
-import { rs } from "../utils";
+import { rs } from "./utils";
 
 const statuses = ["Pending", "In Progress", "Testing", "Complete", "Delivered"];
 
@@ -27,8 +27,9 @@ function Workshop({ user }) {
     const [showForm, setShowForm] = useState(false);
     const [form, setForm] = useState(emptyForm);
     const [editId, setEditId] = useState(null);
-const [partName, setPartName] = useState("");
-const [partQty, setPartQty] = useState(1);
+    const [partName, setPartName] = useState("");
+    const [partQty, setPartQty] = useState(1);
+
     // READ ALL JOBS
     const getJobs = () => {
         request("/jobs/getAll")
@@ -40,30 +41,29 @@ const [partQty, setPartQty] = useState(1);
         getJobs();
     }, []);
 
-    
-   const handleChange = (e) => {
-    const { name, value } = e.target;
-    let nextValue = value;
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        let nextValue = value;
 
-    if (name === "customerName" || name === "mechanic") {
-        nextValue = value.replace(/[^A-Za-z\s]/g, "");
-    } else if (name === "problem") {
-        nextValue = value.replace(/[^A-Za-z\s.,/-]/g, "");
-    } else if (name === "vehicle") {
-        nextValue = value.replace(/[^A-Za-z0-9\s-]/g, "");
-    } else if (name === "partsUsed") {
-        nextValue = value.replace(/[^A-Za-z0-9\s(),-]/g, "");
-    }
+        if (name === "customerName" || name === "mechanic") {
+            nextValue = value.replace(/[^A-Za-z\s]/g, "");
+        } else if (name === "problem") {
+            nextValue = value.replace(/[^A-Za-z\s.,/-]/g, "");
+        } else if (name === "vehicle") {
+            nextValue = value.replace(/[^A-Za-z0-9\s-]/g, "");
+        } else if (name === "partsUsed") {
+            nextValue = value.replace(/[^A-Za-z0-9\s(),-]/g, "");
+        }
 
-    setForm({ ...form, [name]: nextValue });
-};
+        setForm({ ...form, [name]: nextValue });
+    };
 
     const openAdd = () => {
         setForm(emptyForm);
         setEditId(null);
         setShowForm(true);
         setPartName("");
-setPartQty(1);
+        setPartQty(1);
     };
 
     // EDIT JOB
@@ -81,15 +81,15 @@ setPartQty(1);
 
         e.preventDefault();
 
-       const formattedParts = partName.trim()
-    ? `${partName.trim()} (${partQty || 1})`
-    : form.partsUsed;
+        const formattedParts = partName.trim()
+            ? `${partName.trim()} (${partQty || 1})`
+            : form.partsUsed;
 
-const jobData = {
-    ...form,
-    partsUsed: formattedParts,
-    estCost: Number(form.estCost)
-};
+        const jobData = {
+            ...form,
+            partsUsed: formattedParts,
+            estCost: Number(form.estCost)
+        };
         try {
             if (editId !== null) {
                 await request("/jobs/update/" + editId, "PUT", jobData);
@@ -142,30 +142,30 @@ const jobData = {
 
             <div className="toolbar">
                 <div className="search-toggle-wrap">
-    <button
-        type="button"
-        className="icon-btn"
-        aria-label="Toggle search"
-        onClick={() => {
-            setShowSearch((prev) => {
-                if (prev) setSearch("");
-                return !prev;
-            });
-        }}
-    >
-        🔍
-    </button>
-    {showSearch && (
-        <input
-            type="text"
-            autoFocus
-            className="search"
-            placeholder="Search by Vehicle, Customer or Job ID..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-        />
-    )}
-</div>
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label="Toggle search"
+                        onClick={() => {
+                            setShowSearch((prev) => {
+                                if (prev) setSearch("");
+                                return !prev;
+                            });
+                        }}
+                    >
+                        🔍
+                    </button>
+                    {showSearch && (
+                        <input
+                            type="text"
+                            autoFocus
+                            className="search"
+                            placeholder="Search by Vehicle, Customer or Job ID..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    )}
+                </div>
                 <div className="chips">
                     {filters.map((f) => (
                         <button key={f} className={filter === f ? "chip active" : "chip"} onClick={() => setFilter(f)}>
@@ -218,31 +218,31 @@ const jobData = {
                         <label>Problem / Service
                             <input name="problem" value={form.problem} onChange={handleChange} required />
                         </label>
-                       <label>
-    Assigned Mechanic
-    <input name="mechanic" value={form.mechanic} onChange={handleChange} placeholder="Mechanic Asif" />
-</label>
+                        <label>
+                            Assigned Mechanic
+                            <input name="mechanic" value={form.mechanic} onChange={handleChange} placeholder="Mechanic Asif" />
+                        </label>
 
-<label>
-    Parts Used
-    <div style={{ display: "flex", gap: "8px" }}>
-        <input
-            type="text"
-            placeholder="Part name (e.g. Oil Filter)"
-            value={partName}
-            onChange={(e) => setPartName(e.target.value.replace(/[^A-Za-z0-9\s-]/g, ""))}
-            style={{ flex: 2 }}
-        />
-        <input
-            type="number"
-            min="1"
-            value={partQty}
-            onChange={(e) => setPartQty(e.target.value)}
-            placeholder="Qty"
-            style={{ flex: 1 }}
-        />
-    </div>
-</label>
+                        <label>
+                            Parts Used
+                            <div style={{ display: "flex", gap: "8px" }}>
+                                <input
+                                    type="text"
+                                    placeholder="Part name (e.g. Oil Filter)"
+                                    value={partName}
+                                    onChange={(e) => setPartName(e.target.value.replace(/[^A-Za-z0-9\s-]/g, ""))}
+                                    style={{ flex: 2 }}
+                                />
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value={partQty}
+                                    onChange={(e) => setPartQty(e.target.value)}
+                                    placeholder="Qty"
+                                    style={{ flex: 1 }}
+                                />
+                            </div>
+                        </label>
                         <label>Estimated Cost (Rs.)
                             <input type="number" min="0" name="estCost" value={form.estCost} onChange={handleChange} />
                         </label>
