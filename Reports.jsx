@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
-import request from "../api";
-import PageHeader from "./PageHeader";
-import { rs, downloadCSV } from "../utils";
+import request from "./api";
+import { rs, downloadCSV } from "./utils";
 
 // SCREEN 8: Reports & Analytics
 function Reports({ user }) {
