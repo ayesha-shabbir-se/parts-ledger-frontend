@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import request from "./api";
+import PageHeader from "./PageHeader";
+import Modal from "./Modal";
 import { rs } from "./utils";
 
 const categories = ["Engine", "Brake", "Filters", "Electrical", "Fluids", "Suspension", "Body"];
