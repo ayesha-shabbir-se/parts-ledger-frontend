@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import request from "./api";
+import PageHeader from "./PageHeader";
+import Modal from "./Modal";
 import { rs } from "./utils";
 
 // SCREEN 5: Billing POS
@@ -106,8 +108,8 @@ function Billing({ user }) {
                     "Parts-Ledger Receipt " + invoice.invoiceNo + "\n" +
                     invoice.items.map((i) => i.name + " x" + i.qty + " = " + rs(i.price * i.qty)).join("\n") +
                     "\nTotal: " + rs(invoice.total) + "\nThank you for shopping with us!";
-               const url = "https://web.whatsapp.com/send?phone=" + number + "&text=" + encodeURIComponent(message);
-window.open(url, "_blank");
+                const url = "https://web.whatsapp.com/send?phone=" + number + "&text=" + encodeURIComponent(message);
+                window.open(url, "_blank");
             }
 
             // Clear form and refresh stock
@@ -132,44 +134,48 @@ window.open(url, "_blank");
                         <h3>Customer & Vehicle Info</h3>
                         <div className="form-grid">
                             <label>Name
-                               <input value={customerName} onChange={(e) => setCustomerName(e.target.value.replace(/[^A-Za-z\s]/g, ""))} placeholder=" Enter Customer Name" />
+                                <input value={customerName} onChange={(e) => setCustomerName(e.target.value.replace(/[^A-Za-z\s]/g, ""))} placeholder=" Enter Customer Name" />
                             </label>
                             <label>Phone
-                              <input
-    value={phone}
-    onChange={(e) => {
-        const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
-        const formatted = digits.length > 4 ? `${digits.slice(0, 4)}-${digits.slice(4)}` : digits;
-        setPhone(formatted);
-    }}
-    placeholder="Enter Customer Phone Number"
-    maxLength={12}
-/>
+                                <input
+                                    value={phone}
+                                    onChange={(e) => {
+                                        const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+                                        const formatted = digits.length > 4 ? `${digits.slice(0, 4)}-${digits.slice(4)}` : digits;
+                                        setPhone(formatted);
+                                    }}
+                                    placeholder="Enter Customer Phone Number"
+                                    maxLength={12}
+                                />
                             </label>
-                          
-                             <label>Vehicle Model
-    <input
-        value={vehicle}
-        onChange={(e) => {
-            const raw = e.target.value.replace(/[^A-Za-z0-9\s]/g, "");
-            const letters = raw.match(/^[A-Za-z\s]*/)[0];
-            const digits = raw.slice(letters.length).replace(/\D/g, "").slice(0, 4);
-            const formatted = digits ? `${letters.trimEnd()}-${digits}` : letters;
-            setVehicle(formatted);
-        }}
-        placeholder="e.g. Toyota Corolla-2021"
-    />
-</label>
-                        
+
+                            <label>Vehicle Model
+                                <input
+                                    value={vehicle}
+                                    onChange={(e) => {
+                                        const raw = e.target.value.replace(/[^A-Za-z0-9\s]/g, "");
+                                        const letters = raw.match(/^[A-Za-z\s]*/)[0];
+                                        const digits = raw.slice(letters.length).replace(/\D/g, "").slice(0, 4);
+                                        const formatted = digits ? `${letters.trimEnd()}-${digits}` : letters;
+                                        setVehicle(formatted);
+                                    }}
+                                    placeholder="e.g. Toyota Corolla-2021"
+                                />
+                            </label>
+
                             <label>Registration No
-                              <input value={regNo} onChange={(e) => {const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");const letters = raw.match(/^[A-Z]{0,3}/)[0];
-                              const digits = raw.slice(letters.length).replace(/[^0-9]/g, "").slice(0, 4);
-        const formatted = digits ? `${letters}-${digits}` : letters;
-        setRegNo(formatted);
-    }}
-    placeholder="e.g. ABC-1234"
-    maxLength={8}
-/>
+                                <input
+                                    value={regNo}
+                                    onChange={(e) => {
+                                        const raw = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+                                        const letters = raw.match(/^[A-Z]{0,3}/)[0];
+                                        const digits = raw.slice(letters.length).replace(/[^0-9]/g, "").slice(0, 4);
+                                        const formatted = digits ? `${letters}-${digits}` : letters;
+                                        setRegNo(formatted);
+                                    }}
+                                    placeholder="e.g. ABC-1234"
+                                    maxLength={8}
+                                />
                             </label>
                         </div>
                     </div>
